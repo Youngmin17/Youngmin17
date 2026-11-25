@@ -2,16 +2,15 @@
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/'); // normalize → "/Youngmin17/"
 const {
   title = 'Youngmin Cho',
-  description = 'Youngmin Cho — a machine learning systems engineer working on efficient LLM inference, from low-bit quantization and GPU kernels to a custom NPU.',
+  description = 'Youngmin Cho — an undergraduate student in the Department of Computer Engineering at Ajou University researching domain-specific hardware-software co-design and AI for science and entertainment.',
 } = Astro.props;
 
 const nav = [
   { label: 'About', href: `${base}#about` },
-  { label: 'Research', href: `${base}#research` },
-  { label: 'Simulator', href: `${base}simulator` },
   { label: 'Deadlines', href: `${base}calendar` },
   { label: 'Publications', href: `${base}#publications` },
   { label: 'Experience', href: `${base}#experience` },
+  { label: 'CV', href: `${base}Youngmin_Cho_CV.pdf` },
 ];
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
@@ -304,7 +303,7 @@ const isActive = (href: string) =>
       <a href="mailto:galateia2331@gmail.com">Email</a>
       <span class="note">LinkedIn TBD</span>
       <span class="note">GitHub TBD</span>
-      <span class="sp note">AI systems · HW/SW co-design · LLM inference</span>
+      <span class="sp note">HW/SW co-design · AI for science &amp; entertainment</span>
     </div>
   </footer>
 </body>

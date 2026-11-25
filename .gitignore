@@ -11,3 +11,6 @@ npm-debug.log*
 .env.production
 # macOS
 .DS_Store
+
+# LaTeX build output (published copy lives in public/)
+cv/*.pdf

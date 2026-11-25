@@ -1,0 +1,134 @@
+% Youngmin Cho -- Curriculum Vitae
+% Build: tectonic cv/cv.tex  (output copied to public/Youngmin_Cho_CV.pdf)
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,margin=1.8cm,top=1.6cm,bottom=1.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{HTML}{1D4ED8}
+\definecolor{muted}{HTML}{5F6478}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\renewcommand{\section}[1]{%
+  \par\vspace{1.4ex}{\large\bfseries\color{accent}#1}\par\vspace{-0.4ex}%
+  {\color{accent}\rule{\linewidth}{0.4pt}}\par\vspace{0.5ex}}
+
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.15ex,topsep=0.3ex,parsep=0pt}
+
+% \entry{title}{right}{subtitle}{right-sub}
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill{\small #2}\\
+  {\itshape #3}\hfill{\small\color{muted} #4}\par\vspace{0.5ex}}
+\newcommand{\venue}[1]{\textsc{#1}}
+
+\begin{document}
+
+{\centering
+  {\LARGE\bfseries Youngmin Cho}\par\vspace{0.6ex}
+  {\small Department of Computer Engineering, Ajou University, Suwon, Republic of Korea}\par\vspace{0.3ex}
+  {\small
+    \href{mailto:galateia2331@gmail.com}{galateia2331@gmail.com}
+    \quad$\cdot$\quad \href{https://youngmin17.github.io/Youngmin17/}{youngmin17.github.io/Youngmin17}
+    \quad$\cdot$\quad \href{https://github.com/Youngmin17}{github.com/Youngmin17}}\par
+}
+
+\section{Research Interests}
+Domain-specific hardware--software co-design, as well as AI for science and entertainment:
+low-bit LLM inference formats, mixed-precision accelerator microarchitecture, ML compilers, and
+end-to-end serving systems.
+
+\section{Education}
+\entry{Ajou University}{Suwon, Korea}{B.S.\ in Computer Engineering}{In progress}
+\entry{Incheon Jinsan Science High School}{Incheon, Korea}{Science high school}{}
+
+\section{Publications}
+\begin{itemize}
+  \item \textbf{High-Coverage Outlier Representation in Low-Bit MX Formats for Efficient LLM Inference.}\\
+    \textbf{Youngmin Cho}$^{*}$, Yoontae Lee$^{*}$, Rojin Park$^{*}$, Sunjae Lee, Jonghyeok Park, Jimin Lee,
+    Young H.\ Oh, and Jeongwoo Park.\\
+    In \emph{IEEE/ACM International Conference on Computer-Aided Design} (\venue{ICCAD} 2026),
+    San Jose, CA. Acceptance rate 23.7\% (341/1,436).
+    \href{https://doi.org/10.1145/3831252.3833962}{doi:10.1145/3831252.3833962}
+    \hfill{\small\color{muted}$^{*}$equal contribution}
+\end{itemize}
+
+\textbf{In preparation}
+\begin{itemize}
+  \item \textbf{A G/NPU Microarchitecture for Efficient AI Inference.} Targeting \venue{MICRO} 2027.
+    Includes an end-to-end inference demo on a Cadence Protium prototyping system.
+  \item \textbf{Effective Brain--Computer Interface System Design.} Targeting \venue{ASPLOS} 2028.
+\end{itemize}
+
+\section{Presentations}
+\begin{itemize}
+  \item \textbf{Nucleus: A Reconfigurable Long-Context LLM Accelerator Using Adaptive Outlier-Aware
+    KV Cache Quantization.} Work-in-Progress, Design Automation Conference (\venue{DAC} WiP 2026).
+\end{itemize}
+
+\section{Patents}
+\begin{itemize}
+  \item \textbf{Reconfigurable Mixed-Precision Processing Device and Method of Operating the Same.}
+    Korean Patent Registration No.\ 10-2024-0197449. \textbf{Youngmin Cho}, Yoontae Lee, and Rojin Park.
+\end{itemize}
+
+\section{Honors and Awards}
+\begin{itemize}
+  \item \textbf{Top Excellence Award}, 18th Electronic Times ICT Paper Contest \hfill 2026
+  \item \textbf{Korea Semiconductor Industry Association Chairman's Award}, Korea Semiconductor Design Contest \hfill 2026
+  \item \textbf{AI Rookie} -- final round in progress; results announced Dec 8, 2026 \hfill 2026
+  \item Ministerial awards in national startup pitch competitions (KRW 30M cumulative prize money)
+\end{itemize}
+
+\section{Research Projects and Open-Source Artifacts}
+\entry{Nucleus -- full-stack open-source NPU}{Apache-2.0}{RTL, compiler toolchain, and runtime}{\href{https://github.com/Youngmin17/open_nucleus}{github.com/Youngmin17/open\_nucleus}}
+\begin{itemize}
+  \item 32-core mixed-precision NPU (BF16$\times$BF16 / BF16$\times$FP8 / BF16$\times$FP4) that executes
+    OMMX-packed weights and KV cache directly, with a streaming DMA engine and an on-chip
+    combinatorial-number-system outlier-position codec.
+  \item Physical implementation on a Samsung 5\,nm PDK; brought up on a Cadence Protium prototyping
+    system; single-core version fabricated and verified through a UMC 40\,nm MPW.
+  \item Compiler lowers Hugging Face Transformers models to the NPU ISA; UVM verification across a
+    90-cell operator-by-precision matrix.
+\end{itemize}
+\entry{OMMX -- Outlier-Managed MX format and GPU kernels}{Apache-2.0}{ICCAD 2026 artifact}{\href{https://github.com/Youngmin17/open_ommx_serve}{github.com/Youngmin17/open\_ommx\_serve}}
+\begin{itemize}
+  \item Dual-resolution MXINT2/MXFP4 format with a fixed per-group outlier budget; CUDA/Triton
+    decode kernels integrated with vLLM, up to 3.93$\times$ TPOT speedup over KIVI on A100.
+\end{itemize}
+
+\section{Experience}
+\entry{AIPS -- AI infrastructure research startup}{}{CEO \& Co-Founder}{}
+\begin{itemize}
+  \item Selected for the 2023 Preliminary Startup Package and the Arm Flexible Access for Startups program.
+  \item Selected for the System Semiconductor Design Support Center MPW program (UMC 40\,nm).
+  \item Exhibited FPGA NPU prototypes at CES 2024 and CES 2026 (Eureka Park).
+  \item KRW 250M cumulative funding.
+\end{itemize}
+\entry{NOTA AI}{}{AI Engineer Intern}{Mar 2025 -- Jun 2025}
+\begin{itemize}
+  \item Worked on AI model optimization.
+\end{itemize}
+
+\section{Media}
+\begin{itemize}
+  \item \textbf{AI Champion} (Netflix) -- featured appearance \hfill {\color{muted}upcoming}
+  \item ``AIPS, a startup developing comprehensive NPU solutions,'' Korea Economic Daily \hfill Dec 2023
+  \item Air Force Startup Competition award ceremony, Yonhap News \hfill Jun 2022
+\end{itemize}
+
+\section{Skills}
+PyTorch, CUDA, Triton, vLLM, SGLang, Hugging Face Transformers, lm-eval;
+Verilog/SystemVerilog, UVM, Synopsys VCS and PrimeTime PX, Cadence Protium.
+
+\vfill
+{\footnotesize\color{muted} Last updated: November 2026}
+
+\end{document}
