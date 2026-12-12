@@ -41,9 +41,8 @@
 }
 
 \section{Research Interests}
-Domain-specific hardware--software co-design, as well as AI for science and entertainment:
-low-bit LLM inference formats, mixed-precision accelerator microarchitecture, ML compilers, and
-end-to-end serving systems.
+Domain-specific hardware--software co-design, as well as AI for science and entertainment,
+though not limited to these areas; I strive to maintain an interdisciplinary perspective.
 
 \section{Education}
 \entry{Ajou University}{Suwon, Korea}{B.S.\ in Computer Engineering}{In progress}
@@ -63,8 +62,7 @@ end-to-end serving systems.
 \textbf{In preparation}
 \begin{itemize}
   \item \textbf{A G/NPU Microarchitecture for Efficient AI Inference.} Targeting \venue{MICRO} 2027.
-    Includes an end-to-end inference demo on a Cadence Protium prototyping system.
-  \item \textbf{Effective Brain--Computer Interface System Design.} Targeting \venue{ASPLOS} 2028.
+  \item \textbf{Effective Brain--Computer Interface System Design.} Targeting \venue{MICRO} 2027.
 \end{itemize}
 
 \section{Presentations}
@@ -83,25 +81,7 @@ end-to-end serving systems.
 \begin{itemize}
   \item \textbf{Top Excellence Award}, 18th Electronic Times ICT Paper Contest \hfill 2026
   \item \textbf{Korea Semiconductor Industry Association Chairman's Award}, Korea Semiconductor Design Contest \hfill 2026
-  \item \textbf{AI Rookie} -- final round in progress; results announced Dec 8, 2026 \hfill 2026
-  \item Ministerial awards in national startup pitch competitions (KRW 30M cumulative prize money)
-\end{itemize}
-
-\section{Research Projects and Open-Source Artifacts}
-\entry{Nucleus -- full-stack open-source NPU}{Apache-2.0}{RTL, compiler toolchain, and runtime}{\href{https://github.com/Youngmin17/open_nucleus}{github.com/Youngmin17/open\_nucleus}}
-\begin{itemize}
-  \item 32-core mixed-precision NPU (BF16$\times$BF16 / BF16$\times$FP8 / BF16$\times$FP4) that executes
-    OMMX-packed weights and KV cache directly, with a streaming DMA engine and an on-chip
-    combinatorial-number-system outlier-position codec.
-  \item Physical implementation on a Samsung 5\,nm PDK; brought up on a Cadence Protium prototyping
-    system; single-core version fabricated and verified through a UMC 40\,nm MPW.
-  \item Compiler lowers Hugging Face Transformers models to the NPU ISA; UVM verification across a
-    90-cell operator-by-precision matrix.
-\end{itemize}
-\entry{OMMX -- Outlier-Managed MX format and GPU kernels}{Apache-2.0}{ICCAD 2026 artifact}{\href{https://github.com/Youngmin17/open_ommx_serve}{github.com/Youngmin17/open\_ommx\_serve}}
-\begin{itemize}
-  \item Dual-resolution MXINT2/MXFP4 format with a fixed per-group outlier budget; CUDA/Triton
-    decode kernels integrated with vLLM, up to 3.93$\times$ TPOT speedup over KIVI on A100.
+  \item Awards in various startup pitch competitions (KRW 30M cumulative prize money)
 \end{itemize}
 
 \section{Experience}
@@ -124,11 +104,7 @@ end-to-end serving systems.
   \item Air Force Startup Competition award ceremony, Yonhap News \hfill Jun 2022
 \end{itemize}
 
-\section{Skills}
-PyTorch, CUDA, Triton, vLLM, SGLang, Hugging Face Transformers, lm-eval;
-Verilog/SystemVerilog, UVM, Synopsys VCS and PrimeTime PX, Cadence Protium.
-
 \vfill
-{\footnotesize\color{muted} Last updated: November 2026}
+{\footnotesize\color{muted} Last updated: December 2026}
 
 \end{document}
